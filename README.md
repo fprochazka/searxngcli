@@ -109,16 +109,9 @@ The project needs Python 3.12 or newer. CI runs the same checks, and the tests o
 
 When you change the plugin, bump its version in both manifests, so that they stay in lockstep: `.claude-plugin/marketplace.json` and `coding-agent-plugins/claude-code/.claude-plugin/plugin.json`. Claude Code offers the update to installed plugins only when the version changes, and users get it once the commit lands on `master`.
 
-### Commit hooks
+### Private identifiers in commits
 
-Search queries, instance URLs and captured output used in tests can carry private names, hostnames and paths into a commit. `scripts/hooks` holds a pre-commit and a commit-msg hook that refuse a commit when a staged line or the commit message matches a private identifier. The identifiers live in a file outside the repository, because listing them here would publish the very strings the hooks exist to keep out. Set it up once per clone:
-
-```bash
-git config core.hooksPath scripts/hooks
-git config hooks.forbiddenPatternsFile ~/.config/git/forbidden-patterns.txt  # any path outside the repo
-```
-
-The file holds one extended regex per line, matched case-insensitively; blank lines and `#` comments are ignored. Until `hooks.forbiddenPatternsFile` points at a file with at least one pattern, both hooks refuse every commit and print how to fix it. The hooks check only the lines a commit adds.
+Search queries, instance URLs and captured output used in tests can carry private names, hostnames and paths. [forbidden-patterns-git-hook](https://github.com/fprochazka/forbidden-patterns-git-hook) can refuse commits that contain them.
 
 ## License
 
